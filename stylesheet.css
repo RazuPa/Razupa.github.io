@@ -1041,3 +1041,41 @@ footer {
         padding: 25px;
     }
 }
+
+/* ==================================================
+   HERO ADDITIONS: hidden h1 + availability badge
+   ================================================== */
+
+/* Hidden visually, but read by search engines and screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    border: 1px solid #1f2937;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.08);
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.availability-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
