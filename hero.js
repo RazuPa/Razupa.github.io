@@ -17,8 +17,8 @@
   let pointer = null, lastMove = 0;
   addEventListener('pointermove', e => { pointer = {x: e.clientX, y: e.clientY}; lastMove = performance.now(); }, {passive: true});
   document.addEventListener('pointerleave', () => pointer = null);
-  const fit = cv => { const w = cv.clientWidth, h = cv.clientHeight, ctx = cv.getContext('2d');
-    cv.width = w * DPR; cv.height = h * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); return {w, h, ctx}; };
+  const fit = (cv, scale = DPR) => { const w = cv.clientWidth, h = cv.clientHeight, ctx = cv.getContext('2d');
+    cv.width = w * scale; cv.height = h * scale; ctx.setTransform(scale, 0, 0, scale, 0, 0); return {w, h, ctx}; };
 
   /* ===== 1. Site-wide cipher: static tile (CSS) + live flashlight canvas ===== */
   const CX = 10, CY = 18, TC = 64, TR = 40, R = 170, HEX = '0123456789abcdef';
@@ -56,7 +56,7 @@
       : {x: W * (0.5 + 0.46 * Math.sin(tt * 0.29)), y: H * (0.5 + 0.42 * Math.sin(tt * 0.41 + 1))};
     ctx.clearRect(0, 0, W, H);
     const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, R * 1.3);
-    g.addColorStop(0, 'rgba(56,189,248,0.10)'); g.addColorStop(1, 'rgba(56,189,248,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g.addColorStop(0, 'rgba(56,189,248,0.10)'); g.addColorStop(1, 'rgba(56,189,248,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - R * 1.3, s.y - R * 1.3, R * 2.6, R * 2.6);
     ctx.font = '14px "JetBrains Mono"'; ctx.textBaseline = 'top';
     // Brighten cipher under the flashlight (same glyphs as the tile, so they line up)
     const q0 = Math.max(0, ((s.x - R) / CX) | 0), q1 = ((s.x + R) / CX) | 0, r0 = Math.max(0, ((s.y + sy - R) / CY) | 0), r1 = ((s.y + sy + R) / CY) | 0;
@@ -78,7 +78,8 @@
   }
 
   /* ===== 2. Dashboard ===== */
-  const soc = $('soc'), pipe = $('soc-pipe'); let P, S;
+  const soc = $('soc'), pipe = $('soc-pipe'); let P, S, socVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { socVisible = es[0].isIntersecting; }).observe(soc);
   const LAYERS = [{k: 'internet', x: .05}, {k: 'firewall', x: .3, col: '56,189,248'}, {k: 'waf', x: .52, col: '56,189,248'},
                   {k: 'sandbox', x: .74, col: '167,139,250'}, {k: 'core', x: .94, col: '34,197,94'}];
   const ATTACKS = [{n: 'port scan', at: 1}, {n: 'ssh brute force', at: 1}, {n: 'credential stuffing', at: 1}, {n: 'sql injection', at: 2},
@@ -168,7 +169,7 @@
     soc.addEventListener('pointerleave', () => soc.style.transform = '');
   }
 
-  function build() { FX = fit($('cipher-fx')); P = fit(pipe); S = fit($('soc-spark')); buildTile(); placeWords(); }
+  function build() { FX = fit($('cipher-fx'), 1); P = fit(pipe); S = fit($('soc-spark')); buildTile(); placeWords(); }
   let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(build, 150); };
   addEventListener('resize', rebuild);
   addEventListener('load', rebuild);
@@ -176,8 +177,14 @@
   document.fonts.load('14px "JetBrains Mono"').then(() => {
     build(); log('blk', 'monitoring started · all layers healthy'); threat();
     if (reduce) { drawFX(); for (let i = 0; i < 300; i++) drawPipe(); drawSpark(); return; }
-    let last = 0; (function loop(ts) { if (ts - last > 33) { drawFX(); last = ts; } drawPipe(); requestAnimationFrame(loop); })(0);
-    setInterval(drawSpark, 600); setTimeout(wave, 5000); setInterval(wave, 16000);
+    let last = 0; (function loop(ts) {
+      const active = pointer && performance.now() - lastMove < 3000;      // 30 fps while the cursor moves, 15 fps idle
+      if (ts - last > (active ? 33 : 66)) { drawFX(); last = ts; }
+      if (socVisible) drawPipe();
+      requestAnimationFrame(loop);
+    })(0);
+    setInterval(() => { if (socVisible && !document.hidden) drawSpark(); }, 600);
+    setTimeout(wave, 5000); setInterval(() => { if (socVisible && !document.hidden) wave(); }, 16000);
   });
 })();
 
