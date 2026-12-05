@@ -1116,3 +1116,44 @@ footer {
 .project-card:hover .project-image {
     transform: scale(1.03);
 }
+
+
+/* ==================================================
+   FEATURED PROJECT (full-width card)
+   ================================================== */
+
+.featured-project {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 32px;
+    align-items: center;
+}
+
+.featured-project .featured-image {
+    flex: 1 1 55%;
+    margin: 0;
+}
+
+.featured-project .featured-content {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+}
+
+.featured-project .project-status {
+    margin-left: 10px;
+    color: #22c55e !important;
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.project-note {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+@media (max-width: 800px) {
+    .featured-project {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
