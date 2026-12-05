@@ -573,3 +573,11 @@ footer {
 .hero-try em {
     font-style: normal;
 }
+
+/* <button> styled like the link buttons */
+button.button {
+    font: inherit;
+    font-weight: bold;
+    background: transparent;
+    cursor: pointer;
+}

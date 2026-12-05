@@ -180,3 +180,18 @@
     setInterval(drawSpark, 600); setTimeout(wave, 5000); setInterval(wave, 16000);
   });
 })();
+
+
+// Contact buttons: build the address only when it is needed.
+(() => {
+  const mail = document.getElementById('contact-mail'), copy = document.getElementById('contact-copy');
+  if (!mail) return;
+  const address = () => `${mail.dataset.user}@${mail.dataset.domain}`;
+  mail.addEventListener('click', e => { e.preventDefault(); window.location.href = 'mailto:' + address(); });
+  if (copy) copy.addEventListener('click', async () => {
+    const label = copy.textContent;
+    try { await navigator.clipboard.writeText(address()); copy.textContent = 'Copied ✓'; }
+    catch { copy.textContent = address(); }            // clipboard blocked: show the address instead
+    setTimeout(() => { copy.textContent = label; }, 2500);
+  });
+})();

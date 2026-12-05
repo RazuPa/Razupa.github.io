@@ -19,8 +19,8 @@
     <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="stylesheet.css?v=20261205f">
-    <link rel="stylesheet" href="hero.css?v=20261205b">
-    <script src="hero.js?v=20261205b" defer></script>
+    <link rel="stylesheet" href="hero.css?v=20261205c">
+    <script src="hero.js?v=20261205c" defer></script>
 </head>
 
 <body>
@@ -853,9 +853,17 @@
             </div>
 
             <div class="contact-buttons">
-                <a class="button primary-button" href="mailto:RazmusPalsson@hotmail.com">
+                <!-- The address is assembled by contact code in hero.js on click, so it is
+                     not plain text for scrapers and does not depend on Cloudflare's
+                     email obfuscation (email_off tells Cloudflare to leave this alone). -->
+                <!--email_off-->
+                <a class="button primary-button" id="contact-mail" href="#contact" data-user="RazmusPalsson" data-domain="hotmail.com">
                     Contact Me
                 </a>
+                <button class="button secondary-button" id="contact-copy" type="button">
+                    Copy email
+                </button>
+                <!--/email_off-->
                 <a class="button secondary-button" href="https://github.com/RazuPa" target="_blank" rel="noopener noreferrer">
                     GitHub
                 </a>
