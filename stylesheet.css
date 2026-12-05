@@ -1394,3 +1394,121 @@ body {
 .navigation {
     max-width: 1100px;
 }
+
+
+/* ==================================================
+   LAYOUT GRID: two columns on wide screens
+   ================================================== */
+
+/* Mobile / narrow: one column, projects right after About */
+.layout-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.layout-main {
+    grid-template-areas:
+        "about"
+        "projects"
+        "experience";
+}
+
+.layout-secondary {
+    grid-template-areas:
+        "skills"
+        "looking";
+}
+
+#about      { grid-area: about; }
+#projects   { grid-area: projects; }
+#experience { grid-area: experience; }
+#skills     { grid-area: skills; }
+#looking    { grid-area: looking; }
+
+/* Sections inside the grid get their width from the grid, not from max-width */
+.layout-grid > .page-section {
+    max-width: none;
+    margin: 0;
+    padding: 40px 0;
+    min-width: 0;
+}
+
+/* Wide screens: side by side */
+@media (min-width: 1200px) {
+    .layout-grid {
+        max-width: 1440px;
+        column-gap: 56px;
+    }
+
+    .layout-main {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        /* Second row takes the leftover height so About stays compact */
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "about      projects"
+            "experience projects";
+    }
+
+    #experience {
+        align-self: start;
+        padding-top: 8px;
+    }
+
+    .layout-secondary {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-areas: "skills looking";
+        align-items: start;
+    }
+
+    /* Projects in the right column: 2 cards per row */
+    #projects .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Featured card stacks vertically in the narrower column */
+    #projects .featured-project {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Experience timeline: tighter in the left column */
+    #experience .experience-list {
+        margin-top: 24px;
+    }
+
+    #experience .experience-card {
+        padding: 18px;
+    }
+
+    /* Opportunities next to skills: one column of cards */
+    #looking .opportunities-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #looking .interests {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    #skills .skill-row {
+        grid-template-columns: 110px 1fr;
+    }
+}
+
+@media (min-width: 1200px) {
+    /* In column mode the 55%/45% flex-basis would act as heights: reset it */
+    #projects .featured-project .featured-image,
+    #projects .featured-project .featured-content {
+        flex: none;
+    }
+
+    /* Nav lines up with the wider two-column layout */
+    .navigation {
+        max-width: 1440px;
+    }
+}

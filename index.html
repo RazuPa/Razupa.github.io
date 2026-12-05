@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="stylesheet.css?v=20261205b">
+    <link rel="stylesheet" href="stylesheet.css?v=20261205c">
 </head>
 
 <body>
@@ -61,6 +61,10 @@
             >
         </section>
 
+
+        <!-- Two-column layout on wide screens (see "LAYOUT GRID" in stylesheet.css).
+             Left: About + Education/Experience. Right: Projects. Mobile: one column. -->
+        <div class="layout-grid layout-main">
 
         <!-- 03. ABOUT ME -->
 
@@ -497,85 +501,6 @@
 
 </section>
 
-        <!-- 04. TECHNICAL SKILLS -->
-
-        <section class="page-section" id="skills">
-
-            <p class="section-category">
-                TECH STACK
-            </p>
-
-            <h2>
-                Technical Skills
-            </h2>
-
-            <p class="section-description">
-                Technologies and areas I work with through my studies,
-                projects, and independent development.
-            </p>
-
-
-            <!-- Compact skill rows: each tag is backed by a project or course on this page -->
-            <div class="skill-rows">
-
-                <div class="skill-row">
-                    <h3>Security</h3>
-                    <div class="skill-tags">
-                        <span>Risk analysis</span>
-                        <span>Network security</span>
-                        <span>CIA triad</span>
-                        <span>Least privilege</span>
-                        <span>Sandboxing (Podman, Bubblewrap)</span>
-                    </div>
-                </div>
-
-                <div class="skill-row">
-                    <h3>Languages</h3>
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>C#</span>
-                        <span>Java</span>
-                        <span>JavaScript</span>
-                        <span>TypeScript</span>
-                        <span>HTML &amp; CSS</span>
-                        <span>SQL</span>
-                    </div>
-                </div>
-
-                <div class="skill-row">
-                    <h3>Frameworks</h3>
-                    <div class="skill-tags">
-                        <span>React</span>
-                        <span>React Native</span>
-                        <span>Express</span>
-                        <span>SQLite</span>
-                    </div>
-                </div>
-
-                <div class="skill-row">
-                    <h3>Testing</h3>
-                    <div class="skill-tags">
-                        <span>Software testing</span>
-                        <span>Test automation</span>
-                        <span>Quality assurance</span>
-                    </div>
-                </div>
-
-                <div class="skill-row">
-                    <h3>Tools &amp; Ops</h3>
-                    <div class="skill-tags">
-                        <span>Linux</span>
-                        <span>Git &amp; GitHub</span>
-                        <span>systemd</span>
-                        <span>Podman</span>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-
         <!-- 06. EDUCATION & WORK EXPERIENCE -->
 
         <section class="page-section" id="experience">
@@ -772,6 +697,91 @@
         </section>
 
 
+        </div>
+
+
+        <!-- Second row: Skills beside Opportunities -->
+        <div class="layout-grid layout-secondary">
+
+        <!-- 04. TECHNICAL SKILLS -->
+
+        <section class="page-section" id="skills">
+
+            <p class="section-category">
+                TECH STACK
+            </p>
+
+            <h2>
+                Technical Skills
+            </h2>
+
+            <p class="section-description">
+                Technologies and areas I work with through my studies,
+                projects, and independent development.
+            </p>
+
+
+            <!-- Compact skill rows: each tag is backed by a project or course on this page -->
+            <div class="skill-rows">
+
+                <div class="skill-row">
+                    <h3>Security</h3>
+                    <div class="skill-tags">
+                        <span>Risk analysis</span>
+                        <span>Network security</span>
+                        <span>CIA triad</span>
+                        <span>Least privilege</span>
+                        <span>Sandboxing (Podman, Bubblewrap)</span>
+                    </div>
+                </div>
+
+                <div class="skill-row">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span>Python</span>
+                        <span>C#</span>
+                        <span>Java</span>
+                        <span>JavaScript</span>
+                        <span>TypeScript</span>
+                        <span>HTML &amp; CSS</span>
+                        <span>SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-row">
+                    <h3>Frameworks</h3>
+                    <div class="skill-tags">
+                        <span>React</span>
+                        <span>React Native</span>
+                        <span>Express</span>
+                        <span>SQLite</span>
+                    </div>
+                </div>
+
+                <div class="skill-row">
+                    <h3>Testing</h3>
+                    <div class="skill-tags">
+                        <span>Software testing</span>
+                        <span>Test automation</span>
+                        <span>Quality assurance</span>
+                    </div>
+                </div>
+
+                <div class="skill-row">
+                    <h3>Tools &amp; Ops</h3>
+                    <div class="skill-tags">
+                        <span>Linux</span>
+                        <span>Git &amp; GitHub</span>
+                        <span>systemd</span>
+                        <span>Podman</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- 07. OPPORTUNITIES -->
 
         <section class="page-section" id="looking">
@@ -889,6 +899,9 @@
             </div>
 
         </section>
+
+
+        </div>
 
 
         <!-- 08. CONTACT -->
