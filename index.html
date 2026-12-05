@@ -17,10 +17,19 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="stylesheet.css?v=20261205e">
+    <link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="stylesheet.css?v=20261205f">
+    <link rel="stylesheet" href="hero.css?v=20261205b">
+    <script src="hero.js?v=20261205b" defer></script>
 </head>
 
 <body>
+
+    <!-- Background layers (see hero.css / hero.js) -->
+    <div class="bg-aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+    <div id="cipher-tile" aria-hidden="true"></div>
+    <canvas id="cipher-fx" aria-hidden="true"></canvas>
+    <span id="cipher-found" aria-hidden="true">move your cursor to decrypt</span>
 
 
     <!-- 01. NAVIGATION-->
@@ -29,9 +38,7 @@
 
         <nav class="navigation">
 
-            <a class="logo" href="#home">
-                RP
-            </a>
+            <a class="logo" href="#home" aria-label="Razmus Pålsson, back to top">~/razmus<span class="cursor" aria-hidden="true">_</span></a>
 
             <div class="navigation-links">
                 <a href="#about">About Me</a>
@@ -49,16 +56,68 @@
     <main>
 
 
-        <!-- 02. INTRODUCTION BANNER -->
+        <!-- 02. HERO: intro + simulated security dashboard (hero.css / hero.js) -->
 
-        <section class="introduction" id="home">
-            <!-- The banner shows the name as an image; this h1 makes it readable for search engines and screen readers -->
-            <h1 class="visually-hidden">Razmus Pålsson – IT Security, Cybersecurity &amp; Software Testing</h1>
-            <img
-                src="images/GodBanner.jpg"
-                alt="Razmus Pålsson – IT Security, Cybersecurity and Software Testing. Building a safer digital tomorrow."
-                width="2051" height="767"
-            >
+        <section id="home">
+            <div class="hero-grid">
+
+                <div class="hero-text">
+                    <span class="hero-badge"><span class="hero-dot" aria-hidden="true"></span>Open to internships &amp; part-time roles · 2027</span>
+                    <h1>Razmus <span>Pålsson</span></h1>
+                    <p class="hero-role">IT security &amp; software testing · Dalarna University</p>
+                    <p class="hero-pitch">
+                        Built a risk register, a monitoring dashboard and a sandboxed
+                        multi-agent AI platform – all self-hosted. Looking for a team
+                        to grow with in 2027.
+                    </p>
+                    <div class="hero-ctas">
+                        <a class="button primary-button" href="#projects">See my projects</a>
+                        <a class="button secondary-button" href="files/Razmus26v5.pdf" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                            Download CV
+                        </a>
+                        <span class="hero-jp" lang="ja"><b>学び続ける</b><span lang="en">always learning</span></span>
+                    </div>
+                    <p class="hero-try"><span aria-hidden="true">→</span> the dashboard is live: <em class="on-mouse">hover</em><em class="on-touch">tap</em>&nbsp;the red packets</p>
+                </div>
+
+                <div class="soc-wrap">
+                    <div id="soc" role="img" aria-label="Simulated security dashboard: traffic passes a firewall, a web application firewall and a sandbox before reaching the core. Visitors can stop malicious packets.">
+                        <div class="soc-banner" id="soc-banner" aria-hidden="true"></div>
+                        <div class="soc-head">
+                            <span class="soc-live"><span class="hero-dot" aria-hidden="true"></span>soc://homelab<span class="soc-demo">simulated</span></span>
+                            <span id="soc-clock">--:--:--</span>
+                        </div>
+                        <div class="soc-vitals">
+                            <div class="soc-vital"><small>threats blocked</small><b id="soc-blocked">0</b></div>
+                            <div class="soc-vital"><small>caught by you</small><b id="soc-you" class="ok">0</b></div>
+                            <div class="soc-vital"><small>breaches</small><b id="soc-breach">0</b></div>
+                            <div class="soc-vital"><small>latency</small><b id="soc-lat">24 ms</b><canvas id="soc-spark"></canvas></div>
+                        </div>
+                        <div class="soc-threat">threat level <span class="bar"><i id="soc-tbar"></i></span><b id="soc-tlabel">low</b></div>
+                        <div class="soc-panel">
+                            <div class="soc-panel-title"><span>traffic · defense in depth</span><span class="on-mouse">hover red to stop</span></div>
+                            <canvas id="soc-pipe"></canvas>
+                        </div>
+                        <div class="soc-panel">
+                            <div class="soc-panel-title"><span>event log</span><span>tail -f</span></div>
+                            <ul class="soc-log" id="soc-log"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Security principles: subtle line, details on hover/focus -->
+            <div class="fstrip" aria-label="Security principles I build on">
+                <span class="fstrip-label">built on</span>
+                <span class="fp" tabindex="0">CIA triad<span class="fp-tip">applied in → Risk Register</span></span>
+                <span class="fp" tabindex="0">risk management<span class="fp-tip">applied in → Risk Register</span></span>
+                <span class="fp" tabindex="0">least privilege<span class="fp-tip">applied in → CORTEX</span></span>
+                <span class="fp" tabindex="0">defense in depth<span class="fp-tip">applied in → CORTEX</span></span>
+                <span class="fp" tabindex="0">monitoring<span class="fp-tip">applied in → SystemPulse</span></span>
+                <span class="fp" tabindex="0">testing &amp; QA<span class="fp-tip">applied in → studies · Dalarna</span></span>
+            </div>
         </section>
 
 
@@ -69,30 +128,6 @@
         <!-- 03. ABOUT ME -->
 
         <section class="page-section" id="about">
-
-            <p class="availability">
-                <span class="availability-dot" aria-hidden="true"></span>
-                Open to part-time IT roles, internships and summer jobs 2027
-            </p>
-
-            <div class="introduction-buttons">
-
-                <a
-                    class="button primary-button"
-                    href="#projects"
-                >
-                    My Projects
-                </a>
-
-                <a
-                    class="button secondary-button"
-                    href="files/Razmus26v5.pdf"
-                    target="_blank"
-                >
-                    View CV
-                </a>
-
-            </div>
 
             <h2>
                 About Me
