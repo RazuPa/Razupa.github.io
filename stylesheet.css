@@ -1542,3 +1542,126 @@ body {
     gap: 10px;
     margin-top: 28px;
 }
+
+
+/* ==================================================
+   ATMOSPHERE: depth, glow and a second accent
+   ================================================== */
+
+:root {
+    --accent: #38bdf8;          /* blue: links, buttons */
+    --accent-2: #a78bfa;        /* violet: highlights */
+    --surface: rgba(17, 24, 39, 0.72);
+    --surface-border: rgba(148, 163, 184, 0.14);
+}
+
+/* Soft colored glows fixed behind the page */
+body {
+    background-color: #0a0e17;
+    background-image:
+        radial-gradient(1100px 650px at 12% -5%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(900px 700px at 92% 25%, rgba(167, 139, 250, 0.11), transparent 60%),
+        radial-gradient(1000px 700px at 40% 105%, rgba(34, 197, 94, 0.06), transparent 60%);
+    background-attachment: fixed;
+}
+
+/* Faint technical grid that fades out towards the edges */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* Glassy header */
+header {
+    background: rgba(10, 14, 23, 0.7);
+    -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+    border-bottom-color: var(--surface-border);
+}
+
+/* Banner blends into the page instead of sitting in a hard box */
+.introduction {
+    background: transparent;
+}
+
+.introduction img {
+    -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+        linear-gradient(to bottom, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+        linear-gradient(to bottom, #000 80%, transparent);
+            mask-composite: intersect;
+}
+
+/* Translucent surfaces so the glow shows through */
+.project-card,
+.experience-card,
+.skill-rows,
+.opportunity-card {
+    background: var(--surface);
+    border-color: var(--surface-border);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+}
+
+/* Hover: lift with a soft blue glow */
+.project-card:hover,
+.experience-card:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 12px 40px -12px rgba(56, 189, 248, 0.25);
+}
+
+/* Featured project gets a gradient border to stand out */
+.featured-project {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(135deg, rgba(56, 189, 248, 0.6), rgba(167, 139, 250, 0.6)) border-box;
+}
+
+/* Highlights: gradient underline and violet eyebrow labels */
+.page-section > h2::after {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.section-category {
+    color: var(--accent-2);
+}
+
+.primary-button {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    box-shadow: 0 6px 20px -6px rgba(56, 189, 248, 0.5);
+}
+
+.primary-button:hover {
+    background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+}
+
+footer {
+    background: transparent;
+    border-top-color: var(--surface-border);
+}
+
+/* ".page-section > p" is more specific than ".section-category", so match it */
+.page-section > .section-category {
+    color: var(--accent-2);
+}
+
+/* Slightly stronger glows */
+body {
+    background-image:
+        radial-gradient(1100px 650px at 12% -5%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(900px 700px at 92% 25%, rgba(167, 139, 250, 0.15), transparent 60%),
+        radial-gradient(1000px 700px at 40% 105%, rgba(34, 197, 94, 0.07), transparent 60%);
+}
