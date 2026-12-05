@@ -1319,3 +1319,78 @@ h1, h2, h3 {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* ==================================================
+   DENSITY PASS: smaller type and spacing so the page
+   does not feel zoomed in at 100%
+   ================================================== */
+
+body {
+    font-size: 15px;
+}
+
+.navigation {
+    padding: 14px 30px;
+}
+
+.navigation-links a {
+    font-size: 15px;
+}
+
+.logo {
+    font-size: 20px;
+}
+
+.page-section {
+    max-width: 1100px;
+    padding: 48px 30px;
+}
+
+.page-section > h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.page-section > p {
+    font-size: 16px;
+}
+
+.section-category {
+    font-size: 12px;
+}
+
+.section-description {
+    font-size: 15px;
+    margin-top: -8px;
+    margin-bottom: 22px;
+}
+
+.button {
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+.availability {
+    font-size: 14px;
+}
+
+.experience-card h3 {
+    font-size: 18px;
+}
+
+.opportunity-card h3,
+.interests h3 {
+    font-size: 16px;
+}
+
+/* Banner: capped width so it does not fill the whole first screen on wide monitors */
+.introduction img {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Align nav with the narrower content column */
+.navigation {
+    max-width: 1100px;
+}
