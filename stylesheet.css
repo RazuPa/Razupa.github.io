@@ -1,3 +1,13 @@
+/* Inter (variable, latin subset), self-hosted: no third-party font requests.
+   License: fonts/Inter-OFL-LICENSE.txt (SIL Open Font License 1.1) */
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin-wght.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ==================================================
    01. BASIC WEBSITE SETTINGS
    ================================================== */
@@ -13,7 +23,8 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
     background: #0b0f19;
     color: #e5e7eb;
     line-height: 1.6;
@@ -1229,4 +1240,10 @@ footer {
 
 .featured-project h3 {
     font-size: 22px;
+}
+
+
+/* Tighter letter-spacing on large headings suits Inter */
+h1, h2, h3 {
+    letter-spacing: -0.02em;
 }
