@@ -1512,3 +1512,33 @@ body {
         max-width: 1440px;
     }
 }
+
+
+/* ==================================================
+   LET'S WORK TOGETHER (opportunities + contact merged)
+   ================================================== */
+
+#contact {
+    grid-area: looking;
+}
+
+.work-together {
+    text-align: left;
+}
+
+.tag-label {
+    margin: 18px 0 8px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.work-together .contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 28px;
+}
