@@ -1079,3 +1079,40 @@ footer {
     background: #22c55e;
     box-shadow: 0 0 8px #22c55e;
 }
+
+
+/* ==================================================
+   PROJECT SCREENSHOTS
+   ================================================== */
+
+/* Stack card content so links line up at the bottom of every card */
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-links {
+    margin-top: auto;
+}
+
+.project-image-link {
+    display: block;
+    margin: -8px -8px 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #1f2937;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.3s;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.03);
+}
