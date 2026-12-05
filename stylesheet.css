@@ -1301,3 +1301,21 @@ h1, h2, h3 {
         gap: 8px;
     }
 }
+
+
+/* Grid safety: minmax(0, 1fr) stops wide images from pushing columns past the page */
+.projects-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card,
+.featured-project .featured-image,
+.featured-project .featured-content {
+    min-width: 0;
+}
+
+@media (max-width: 800px) {
+    .projects-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
